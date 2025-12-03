@@ -1,0 +1,97 @@
+﻿@using TheLibraryNacional.Service.ViewModels
+@model LibroVM
+@{
+    ViewData["Title"] = "Ver Libro";
+}
+
+<div class="libro-container">
+    <div class="libro-header">
+        <h2 class="libro-titulo"><i class="bi bi-book"></i> Ver Libro</h2>
+        <p class="libro-subtitulo"></p>
+    </div>
+    <form id="libroForm" class="libro-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="libroTitulo" class="form-label">
+                    Título <span class="required">*</span>
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="libroTitulo"
+                       asp-for="Titulo"
+                       placeholder="Ej: El Quijote"
+                       required
+                       minlength="3"
+                       maxlength="200" disabled>
+            </div>
+            <div class="form-group">
+                <label for="libroAutor" class="form-label">
+                    Autor <span class="required">*</span>
+                </label>
+                <select asp-for="AutoresIds" asp-items="Model.Autores"
+                        class="selectpicker form-control my-custom-class show-tick"
+                        multiple
+                        data-live-search="true"
+                        title="Selecciona autores"
+                        data-style="form-select" disabled>
+                </select>
+
+
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="libroEditorial" class="form-label">
+                    Editorial <span class="required">*</span>
+                </label>
+                <select asp-for="EditorialId" asp-items="Model.Editoriales" class="form-select" disabled>
+                    <option value="">Seleccionar editorial...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="libroISBN" class="form-label">
+                    ISBN <span class="required">*</span>
+                </label>
+                <input type="text"
+                       asp-for="ISBN"
+                       class="form-control"
+                       id="libroISBN"
+                       required disabled>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="libroCantidad" class="form-label">
+                    Paginas <span class="required">*</span>
+                </label>
+                <input type="number"
+                       class="form-control"
+                       id="libroPaginas"
+                       asp-for="N_Paginas"
+                       min="1"
+                       max="9999"
+                       placeholder="Ej: 5"
+                       required disabled>
+            </div>
+            <div class="form-group">
+                <label for="libroAño" class="form-label">
+                    Sinopsis
+                </label>
+                <input type="text"
+                       asp-for="Sinopsis"
+                       class="form-control" disabled>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn btn-secondary" asp-action="Index" asp-controller="Home">
+                ← Volver
+            </a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/libro.js"></script>
+}

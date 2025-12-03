@@ -1,0 +1,67 @@
+﻿@using TheLibraryNacional.Domain.Entities.Autores
+@model Autor
+@{
+    ViewData["Title"] = "Actualizar Autor";
+}
+
+<div class="autor-container">
+    <div class="autor-header">
+        <h2 class="autor-titulo">
+            <i class="bi bi-journal-text me-2"></i> Actualizar Autor
+        </h2>
+        <p class="autor-subtitulo">Completa los datos del Autor para actualizarlo</p>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+
+    <form id="autorForm" class="autor-form" asp-controller="Autor" asp-action="Update" method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="autorNombre" class="form-label">
+                    Nombre <span class="required">*</span>
+                </label>
+                <input type="text" asp-for="Nombre"
+                       class="form-control" id="autorNombre"
+                       placeholder="Ej: Gabriel"
+                       minlength="3" maxlength="200" required>
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+
+            </div>
+            <div class="form-group">
+                <label for="autorApellido" class="form-label">
+                    Apellido <span class="required">*</span>
+                </label>
+                <input type="text" asp-for="Apellidos"
+                       class="form-control"
+                       id="autorApellido"
+                       placeholder="Ej: Garcia"
+                       required
+                       minlength="3"
+                       maxlength="200">
+                <span asp-validation-for="Apellidos" class="text-danger"></span>
+
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn btn-secondary" asp-action="Index">
+                ← Volver
+            </a>
+            <button type="submit" class="btn btn-primary">
+                ✓ Guardar Autor
+            </button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

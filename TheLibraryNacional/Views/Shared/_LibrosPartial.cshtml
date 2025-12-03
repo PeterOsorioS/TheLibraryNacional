@@ -1,0 +1,64 @@
+﻿@using TheLibraryNacional.Domain.Entities.Libros
+@model IEnumerable<Libro>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Gestión de Libros</h5>
+        <a class="btn btn-light btn-sm" asp-action="Create" asp-controller="Libro">
+            <i class="bi bi-plus-circle me-2"></i>Nuevo Libro
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="tblLibro" class="table-hover table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Autores</th>
+                        <th>Editorial</th>
+                        <th>Sinopsis</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="librosTable">
+                    @if (Model.Any())
+                    {
+                        int index = 1;
+                        foreach (var libro in Model)
+                        {
+                            <tr>
+
+                                <td>@index</td>
+                                <td>@libro.Titulo</td>
+                                @if (libro.AutoresLibros != null && libro.AutoresLibros.Any())
+                                {
+                                    <td>@string.Join(", ", libro.AutoresLibros?.Select(al => al.Autor.Nombre))</td>
+                                }
+                                else
+                                {
+                                    <td>No hay autores</td>
+                                }
+                                <td>@libro.Editorial?.Nombre</td>
+                                <td>@libro.Sinopsis</td>
+                                <td>
+                                    <a asp-controller="Libro" asp-action="Update" asp-route-isbn="@libro.ISBN" class="btn btn-sm btn-primary me-1" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <a asp-controller="Libro" asp-action="Details" asp-route-isbn="@libro.ISBN" class="btn btn-sm btn-outline-dark me-1" title="Ver">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Eliminar" onclick="EliminarLibro(@libro.ISBN)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

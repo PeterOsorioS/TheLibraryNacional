@@ -1,0 +1,52 @@
+﻿@using TheLibraryNacional.Domain.Entities.Editoriales
+@using TheLibraryNacional.Service.ViewModels
+@model Editorial
+@{
+    ViewData["Title"] = "Ver Editorial";
+}
+
+<div class="editorial-container">
+    <div class="editorial-header">
+        <h2 class="editorial-titulo"><i class="bi bi-building"></i> Ver Editorial</h2>
+        <p class="editorial-subtitulo"></p>
+    </div>
+
+    <form id="editorialForm" class="editorial-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="EditorialNombre" class="form-label">
+                    Nombre <span class="required">*</span>
+                </label>
+                <input type="text"
+                       asp-for="Nombre"
+                       class="form-control"
+                       id="EditorialNombre"
+                       placeholder="Ej: DC"
+                       required
+                       minlength="3"
+                       maxlength="200" disabled>
+            </div>
+            <div class="form-group">
+                <label for="editorialAutor" class="form-label">
+                    Sede <span class="required">*</span>
+                </label>
+                <input type="text"
+                       asp-for="Sede"
+                       class="form-control"
+                       id="EditorialSede"
+                       placeholder="Ej: Suba"
+                       required
+                       minlength="3"
+                       maxlength="200" disabled>
+
+
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-secondary" asp-action="Index" asp-controller="Home">
+                ← Volver
+            </a>
+        </div>
+    </form>
+</div>
+
